@@ -1,18 +1,106 @@
+
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mi primera página</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+        }
+
+        header {
+            background-color: #243b64;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        nav {
+            background-color: #36588f;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 15px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: yellow;
+        }
+
+        main {
+            padding: 25px;
+        }
+
+        section {
+            background-color: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+        }
+
+        article {
+            background-color: #eef2f8;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 8px;
+        }
+    </style>
 </head>
+
 <body>
-    <h1>¡Hola, mundo!</h1>
-    <p>Esta es mi primera página web.</p>
+
+    <header>
+        <h1>Mi página web</h1>
+        <p>Bienvenidos a mi espacio digital</p>
+    </header>
+
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#tic">TIC</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#contacto">Contacto</a>
+    </nav>
+
+    <main>
+
+        <section id="inicio">
+            <h2>Inicio</h2>
+            <p>¡Hola, bienvenidos a mi página web!</p>
+        </section>
+
+        <section id="tic">
+            <h2>TIC</h2>
+            <p>En este apartado publicaré mis trabajos y contenidos sobre TIC.</p>
+
+            <article>
+                <h3>Primera publicación</h3>
+                <p>Aquí escribiré mi primer contenido.</p>
+            </article>
+
+        </section>
+
+        <section id="proyectos">
+            <h2>Proyectos</h2>
+            <p>Aquí aparecerán mis proyectos.</p>
+        </section>
+
+        <section id="contacto">
+            <h2>Contacto</h2>
+            <p>Próximamente añadiré información de contacto.</p>
+        </section>
+
+    </main>
+
 </body>
 </html>
-
-
-
-
-
-
-<img src="perro.png" alt="Mi perro" width="300">
