@@ -1,106 +1,493 @@
 
+
 <!DOCTYPE html>
 <html lang="es">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mi primera página</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La página web de Víctor</title>
 
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
-        }
+<style>
 
-        header {
-            background-color: #243b64;
-            color: white;
-            padding: 25px;
-            text-align: center;
-        }
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+}
 
-        nav {
-            background-color: #36588f;
-            padding: 15px;
-            text-align: center;
-        }
+header {
+    background-color: #243b64;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
 
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin: 15px;
-            font-weight: bold;
-        }
+nav {
+    background-color: #36588f;
+    padding: 15px;
+    text-align: center;
+}
 
-        nav a:hover {
-            color: yellow;
-        }
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 15px;
+    font-weight: bold;
+}
 
-        main {
-            padding: 25px;
-        }
+nav a:hover {
+    color: yellow;
+}
 
-        section {
-            background-color: white;
-            padding: 25px;
-            margin-bottom: 20px;
-            border-radius: 10px;
-        }
+main {
+    padding: 25px;
+}
 
-        article {
-            background-color: #eef2f8;
-            padding: 15px;
-            margin-top: 15px;
-            border-radius: 8px;
-        }
-    </style>
+section {
+    background-color: white;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+}
+
+article {
+    background-color: #eef2f8;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 8px;
+}
+
+button {
+    background-color: #243b64;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background-color: #36588f;
+}
+
+#carretera {
+    background: #444;
+    width: 300px;
+    height: 400px;
+    margin: 20px auto;
+    position: relative;
+    overflow: hidden;
+    border: 5px solid #222;
+    border-radius: 10px;
+}
+
+#coche {
+    position: absolute;
+    bottom: 20px;
+    left: 129px;
+    width: 40px;
+    height: 65px;
+    background: red;
+    border-radius: 10px;
+    border: 2px solid white;
+    z-index: 2;
+}
+
+#coche:before {
+    content: "";
+    position: absolute;
+    background: lightblue;
+    width: 25px;
+    height: 20px;
+    top: 10px;
+    left: 7px;
+    border-radius: 5px;
+}
+
+.rival {
+    position: absolute;
+    width: 40px;
+    height: 60px;
+    background: yellow;
+    border: 2px solid black;
+    border-radius: 8px;
+}
+
+.linea {
+    position: absolute;
+    left: 146px;
+    width: 8px;
+    height: 45px;
+    background: white;
+}
+
+#puntos {
+    font-size: 22px;
+    font-weight: bold;
+    color: #243b64;
+}
+
+#mensaje {
+    color: red;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.led {
+    width: 35px;
+    height: 35px;
+    background: #aaa;
+    border-radius: 50%;
+    margin: 15px auto;
+    border: 2px solid #555;
+}
+
+.led.encendido {
+    background: red;
+    box-shadow: 0 0 20px red;
+}
+
+footer {
+    background: #243b64;
+    color: white;
+    padding: 15px;
+    text-align: center;
+}
+
+pre {
+    background: #222;
+    color: #00ff90;
+    padding: 15px;
+    overflow-x: auto;
+    border-radius: 8px;
+}
+
+</style>
 </head>
 
 <body>
 
-    <header>
-        <h1>Mi página web</h1>
-        <p>Bienvenidos a mi espacio digital</p>
-    </header>
+<header>
+    <h1>Mi página web</h1>
+    <p>Bienvenidos a mi espacio digital</p>
+    <h3>Creado por Víctor</h3>
+</header>
 
-    <nav>
-        <a href="#inicio">Inicio</a>
-        <a href="#tic">TIC</a>
-        <a href="#proyectos">Proyectos</a>
-        <a href="#contacto">Contacto</a>
-    </nav>
+<nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#tic">TIC</a>
+    <a href="#proyectos">Proyectos</a>
+    <a href="#contacto">Contacto</a>
+</nav>
 
-    <main>
+<main>
 
-        <section id="inicio">
-            <h2>Inicio</h2>
-            <p>¡Hola, bienvenidos a mi página web!</p>
-        </section>
+<section id="inicio">
+    <h2>Inicio</h2>
+    <p>¡Hola! Bienvenidos a mi página web.</p>
+    <p>Soy Víctor y en esta página publicaré mis trabajos,
+    proyectos y actividades de la asignatura de TIC.</p>
+</section>
 
-        <section id="tic">
-            <h2>TIC</h2>
-            <p>En este apartado publicaré mis trabajos y contenidos sobre TIC.</p>
+<section id="tic">
+    <h2>TIC</h2>
+    <p>En este apartado publicaré mis trabajos y contenidos sobre TIC.</p>
 
-            <article>
-                <h3>Primera publicación</h3>
-                <p>Aquí escribiré mi primer contenido.</p>
-            </article>
+    <article>
+        <h3>Primera publicación</h3>
+        <p>Esta es mi página web personal, donde mostraré
+        mis proyectos de tecnología e informática.</p>
+    </article>
+</section>
 
-        </section>
+<section id="proyectos">
 
-        <section id="proyectos">
-            <h2>Proyectos</h2>
-            <p>Aquí aparecerán mis proyectos.</p>
-        </section>
+<h2>Mis proyectos</h2>
 
-        <section id="contacto">
-            <h2>Contacto</h2>
-            <p>Próximamente añadiré información de contacto.</p>
-        </section>
+<p>Estos son algunos de los proyectos que he realizado
+para la asignatura de TIC.</p>
 
-    </main>
+<!-- PROYECTO 1: JUEGO DE COCHES -->
+
+<article>
+
+<h3>🏎️ Proyecto 1: Juego de coches</h3>
+
+<p>Este es un pequeño videojuego de coches.
+El objetivo es esquivar los coches rivales y conseguir
+la mayor cantidad de puntos posible.</p>
+
+<p><b>Instrucciones:</b> utiliza las flechas izquierda
+y derecha del teclado para conducir.</p>
+
+<p id="puntos">Puntos: 0</p>
+
+<div id="carretera">
+
+    <div class="linea" style="top: 40px;"></div>
+    <div class="linea" style="top: 160px;"></div>
+    <div class="linea" style="top: 280px;"></div>
+
+    <div id="coche"></div>
+
+    <div id="mensaje">¡A jugar!</div>
+
+</div>
+
+<button onclick="iniciarJuego()">Empezar partida</button>
+
+<p>¡Intenta conseguir la máxima puntuación!</p>
+
+</article>
+
+<!-- PROYECTO 2: ARDUINO -->
+
+<article>
+
+<h3>💡 Proyecto 2: Construcción de Arduino con LED intermitente</h3>
+
+<p>En este proyecto vamos a construir un circuito
+con Arduino que permite encender y apagar un LED
+automáticamente.</p>
+
+<h4>Materiales necesarios:</h4>
+
+<ul>
+    <li>1 placa Arduino UNO.</li>
+    <li>1 LED rojo.</li>
+    <li>1 resistencia de 220 ohmios.</li>
+    <li>1 protoboard.</li>
+    <li>Cables de conexión.</li>
+    <li>Cable USB.</li>
+</ul>
+
+<h4>Conexiones del circuito:</h4>
+
+<p>
+- Conectar el ánodo (pata larga) del LED a una
+resistencia de 220 ohmios.<br>
+- Conectar la otra pata de la resistencia al pin 13
+del Arduino.<br>
+- Conectar el cátodo (pata corta) del LED a GND.
+</p>
+
+<h4>Ejemplo del funcionamiento:</h4>
+
+<div class="led" id="led"></div>
+
+<p id="estadoLed">LED apagado</p>
+
+<button onclick="simularLed()">Encender / Apagar LED</button>
+
+<h4>Código de Arduino:</h4>
+
+<pre>
+void setup() {
+  pinMode(13, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(13, HIGH);
+  delay(1000);
+
+  digitalWrite(13, LOW);
+  delay(1000);
+}
+</pre>
+
+<h4>Explicación:</h4>
+
+<p>
+La función pinMode configura el pin 13 como salida.
+</p>
+
+<p>
+digitalWrite(HIGH) enciende el LED.
+</p>
+
+<p>
+delay(1000) espera un segundo.
+</p>
+
+<p>
+digitalWrite(LOW) apaga el LED.
+</p>
+
+<p>
+El proceso se repite continuamente gracias a loop().
+</p>
+
+<h4>Conclusión:</h4>
+
+<p>
+Con este proyecto he aprendido a utilizar una placa
+Arduino, conectar un LED y programarlo para que
+se encienda y se apague automáticamente.
+</p>
+
+</article>
+
+</section>
+
+<section id="contacto">
+    <h2>Contacto</h2>
+    <p>Esta es mi página web personal de proyectos de TIC.</p>
+    <p>Autor: Víctor</p>
+</section>
+
+</main>
+
+<footer>
+    <p>Mi página web - Víctor © 2026</p>
+</footer>
+
+<script>
+
+// JUEGO DE COCHES
+
+let coche = document.getElementById("coche");
+let carretera = document.getElementById("carretera");
+let puntosTexto = document.getElementById("puntos");
+let mensaje = document.getElementById("mensaje");
+
+let posicion = 129;
+let puntos = 0;
+let jugando = false;
+let obstaculos = [];
+let intervalo;
+let generador;
+let velocidad = 4;
+
+function iniciarJuego() {
+
+    clearInterval(intervalo);
+    clearInterval(generador);
+
+    obstaculos.forEach(o => o.remove());
+    obstaculos = [];
+
+    posicion = 129;
+    puntos = 0;
+    velocidad = 4;
+
+    coche.style.left = posicion + "px";
+    puntosTexto.textContent = "Puntos: 0";
+    mensaje.textContent = "";
+
+    jugando = true;
+
+    generador = setInterval(crearRival, 1100);
+    intervalo = setInterval(actualizar, 20);
+}
+
+function crearRival() {
+
+    if (!jugando) return;
+
+    let rival = document.createElement("div");
+    rival.className = "rival";
+
+    let posiciones = [35, 129, 223];
+    let x = posiciones[Math.floor(Math.random() * 3)];
+
+    rival.style.left = x + "px";
+    rival.style.top = "-65px";
+
+    carretera.appendChild(rival);
+    obstaculos.push(rival);
+}
+
+document.addEventListener("keydown", function(event) {
+
+    if (!jugando) return;
+
+    if (event.key === "ArrowLeft") {
+        posicion -= 15;
+    }
+
+    if (event.key === "ArrowRight") {
+        posicion += 15;
+    }
+
+    posicion = Math.max(5, Math.min(255, posicion));
+
+    coche.style.left = posicion + "px";
+});
+
+function actualizar() {
+
+    if (!jugando) return;
+
+    obstaculos.forEach((rival, index) => {
+
+        let y = parseInt(rival.style.top);
+        let x = parseInt(rival.style.left);
+
+        y += velocidad;
+        rival.style.top = y + "px";
+
+        // Comprobar choque
+
+        if (
+            y + 60 > 315 &&
+            y < 380 &&
+            x < posicion + 40 &&
+            x + 40 > posicion
+        ) {
+            terminar();
+        }
+
+        // Sumar puntos
+
+        if (y > 410) {
+            rival.remove();
+            obstaculos.splice(index, 1);
+
+            puntos++;
+            puntosTexto.textContent = "Puntos: " + puntos;
+
+            if (puntos % 5 === 0) {
+                velocidad += 0.5;
+            }
+        }
+
+    });
+}
+
+function terminar() {
+
+    jugando = false;
+
+    clearInterval(intervalo);
+    clearInterval(generador);
+
+    mensaje.textContent = "¡GAME OVER!";
+
+}
+
+// SIMULADOR DE LED
+
+let ledEncendido = false;
+
+function simularLed() {
+
+    let led = document.getElementById("led");
+    let estado = document.getElementById("estadoLed");
+
+    ledEncendido = !ledEncendido;
+
+    if (ledEncendido) {
+        led.classList.add("encendido");
+        estado.textContent = "LED encendido";
+    } else {
+        led.classList.remove("encendido");
+        estado.textContent = "LED apagado";
+    }
+}
+
+</script>
 
 </body>
 </html>
