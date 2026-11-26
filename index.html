@@ -1,167 +1,483 @@
-
-
 <!DOCTYPE html>
 <html lang="es">
 
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>La página web de Víctor</title>
 
 <style>
 
-body {
+/* =========================
+   DISEÑO GENERAL
+========================= */
+
+* {
     margin: 0;
-    font-family: Arial, sans-serif;
-    background-color: #f4f4f4;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #080e1c;
+    color: #eaf0ff;
+    line-height: 1.7;
 }
 
 header {
-    background-color: #243b64;
-    color: white;
-    padding: 25px;
+    min-height: 330px;
+    padding: 75px 20px;
     text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background:
+        radial-gradient(circle at top, #244b91 0%, transparent 65%),
+        linear-gradient(135deg, #101d38, #080e1c);
+    border-bottom: 1px solid #263c62;
+}
+
+header h1 {
+    font-size: clamp(38px, 7vw, 65px);
+    letter-spacing: 2px;
+    color: white;
+}
+
+header p {
+    color: #a9c4f5;
+    font-size: 19px;
+    margin-top: 10px;
+}
+
+header h3 {
+    margin-top: 20px;
+    padding: 8px 22px;
+    border: 1px solid #438bff;
+    border-radius: 30px;
+    color: #64a4ff;
+    font-size: 15px;
 }
 
 nav {
-    background-color: #36588f;
-    padding: 15px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(9, 17, 34, 0.95);
+    backdrop-filter: blur(15px);
+    padding: 17px 10px;
     text-align: center;
+    border-bottom: 1px solid #243858;
 }
 
 nav a {
-    color: white;
+    color: #c7d8f5;
     text-decoration: none;
-    margin: 15px;
+    margin: 0 15px;
     font-weight: bold;
+    transition: 0.3s;
 }
 
 nav a:hover {
-    color: yellow;
+    color: #55a1ff;
 }
 
 main {
-    padding: 25px;
+    max-width: 1150px;
+    margin: auto;
+    padding: 35px 20px;
 }
 
 section {
-    background-color: white;
-    padding: 25px;
-    margin-bottom: 20px;
-    border-radius: 10px;
+    background: #111c32;
+    border: 1px solid #263957;
+    padding: 30px;
+    margin-bottom: 30px;
+    border-radius: 18px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.2);
+}
+
+section h2 {
+    font-size: 30px;
+    color: #65a5ff;
+    margin-bottom: 18px;
 }
 
 article {
-    background-color: #eef2f8;
-    padding: 15px;
-    margin-top: 15px;
-    border-radius: 8px;
+    background: #172640;
+    border: 1px solid #30486d;
+    padding: 25px;
+    margin-top: 22px;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+article:hover {
+    border-color: #478fff;
+    transform: translateY(-3px);
+}
+
+article h3 {
+    color: #8dbaff;
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+h4 {
+    color: #72aaff;
+    margin: 20px 0 10px;
+}
+
+p {
+    margin-bottom: 12px;
+    color: #c4d0e5;
+}
+
+ul {
+    padding-left: 25px;
+    color: #c4d0e5;
+}
+
+button, select {
+    font-family: inherit;
 }
 
 button {
-    background-color: #243b64;
+    background: linear-gradient(135deg, #267bff, #1550c9);
     color: white;
     border: none;
-    padding: 12px 20px;
-    border-radius: 8px;
+    padding: 12px 22px;
+    border-radius: 9px;
     cursor: pointer;
-    font-size: 16px;
+    font-size: 15px;
+    font-weight: bold;
+    transition: 0.25s;
+    margin: 5px;
 }
 
 button:hover {
-    background-color: #36588f;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px #267bff55;
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+footer {
+    background: #060b16;
+    border-top: 1px solid #263957;
+    text-align: center;
+    padding: 25px;
+    color: #8297b8;
+}
+
+/* =========================
+   JUEGO DE COCHES
+========================= */
+
+.juego-contenedor {
+    text-align: center;
+}
+
+.panel-juego {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.dato-juego {
+    background: #0c172b;
+    border: 1px solid #30486d;
+    border-radius: 12px;
+    padding: 12px 22px;
+    min-width: 110px;
+}
+
+.dato-juego span {
+    display: block;
+    color: #91a8ca;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.dato-juego strong {
+    display: block;
+    font-size: 24px;
+    color: #65a5ff;
+}
+
+#dificultad {
+    background: #0c172b;
+    color: white;
+    border: 1px solid #45628b;
+    padding: 10px;
+    border-radius: 8px;
+    margin: 10px;
 }
 
 #carretera {
-    background: #444;
-    width: 300px;
-    height: 400px;
-    margin: 20px auto;
     position: relative;
+    width: 300px;
+    height: 520px;
+    margin: 20px auto;
     overflow: hidden;
-    border: 5px solid #222;
-    border-radius: 10px;
+    border: 5px solid #53627a;
+    border-radius: 15px;
+    background:
+        linear-gradient(90deg,
+        transparent 32.5%,
+        rgba(255,255,255,0.7) 33%,
+        transparent 33.5%,
+        transparent 66%,
+        rgba(255,255,255,0.7) 66.5%,
+        transparent 67%),
+        #252b36;
+    box-shadow: 0 0 30px #267bff35;
+}
+
+#carretera::before,
+#carretera::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 5px;
+    height: 100%;
+    background: #d3d9e4;
+    z-index: 1;
+}
+
+#carretera::before {
+    left: 5px;
+}
+
+#carretera::after {
+    right: 5px;
+}
+
+.lineas-carretera {
+    position: absolute;
+    width: 8px;
+    height: 100px;
+    left: 50%;
+    margin-left: -4px;
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 25px,
+        white 25px,
+        white 65px
+    );
+    animation: carretera 0.7s linear infinite;
+    opacity: 0.65;
+}
+
+@keyframes carretera {
+    from { transform: translateY(-65px); }
+    to { transform: translateY(0); }
 }
 
 #coche {
     position: absolute;
-    bottom: 20px;
-    left: 129px;
-    width: 40px;
-    height: 65px;
-    background: red;
-    border-radius: 10px;
+    bottom: 25px;
+    left: 34px;
+    width: 42px;
+    height: 70px;
+    background: linear-gradient(90deg, #d92338, #ff5365, #a90018);
     border: 2px solid white;
-    z-index: 2;
+    border-radius: 11px 11px 7px 7px;
+    z-index: 5;
+    box-shadow: 0 0 15px #ff263d88;
 }
 
-#coche:before {
+#coche::before {
     content: "";
     position: absolute;
-    background: lightblue;
-    width: 25px;
-    height: 20px;
-    top: 10px;
-    left: 7px;
+    top: 12px;
+    left: 6px;
+    width: 26px;
+    height: 22px;
+    background: linear-gradient(#b8eaff, #24658e);
     border-radius: 5px;
+}
+
+#coche::after {
+    content: "";
+    position: absolute;
+    bottom: 5px;
+    left: 5px;
+    width: 28px;
+    height: 5px;
+    background: #ffcc62;
+    border-radius: 4px;
+}
+
+.rueda {
+    position: absolute;
+    width: 5px;
+    height: 16px;
+    background: #080a0d;
+    top: 18px;
+}
+
+.rueda.izquierda {
+    left: -5px;
+}
+
+.rueda.derecha {
+    right: -5px;
 }
 
 .rival {
     position: absolute;
-    width: 40px;
-    height: 60px;
-    background: yellow;
-    border: 2px solid black;
-    border-radius: 8px;
+    width: 42px;
+    height: 65px;
+    border: 2px solid #fff;
+    border-radius: 10px;
+    z-index: 4;
+    background: linear-gradient(90deg, #e0a000, #ffe36a, #b17b00);
 }
 
-.linea {
+.rival::before {
+    content: "";
     position: absolute;
-    left: 146px;
-    width: 8px;
-    height: 45px;
-    background: white;
+    top: 10px;
+    left: 6px;
+    width: 26px;
+    height: 19px;
+    background: #243e58;
+    border-radius: 5px;
 }
 
-#puntos {
-    font-size: 22px;
-    font-weight: bold;
-    color: #243b64;
+.rival::after {
+    content: "▪ ▪";
+    position: absolute;
+    bottom: 1px;
+    left: 7px;
+    color: #fff;
+    font-size: 12px;
+}
+
+.moneda {
+    position: absolute;
+    width: 27px;
+    height: 27px;
+    border-radius: 50%;
+    border: 4px solid #ffde55;
+    background: #eaa900;
+    box-shadow: 0 0 15px #ffdb00;
+    z-index: 4;
 }
 
 #mensaje {
-    color: red;
-    font-size: 22px;
+    position: absolute;
+    z-index: 10;
+    top: 43%;
+    width: 100%;
+    text-align: center;
+    color: white;
+    font-size: 25px;
     font-weight: bold;
+    text-shadow: 0 2px 10px black;
+    pointer-events: none;
 }
 
+.controles-moviles {
+    display: flex;
+    justify-content: center;
+    gap: 35px;
+    margin: 15px;
+}
+
+.controles-moviles button {
+    width: 75px;
+    height: 55px;
+    font-size: 25px;
+    touch-action: none;
+}
+
+.instrucciones {
+    font-size: 13px;
+    color: #8da5c8;
+}
+
+#record {
+    color: #ffd65b;
+}
+
+/* =========================
+   PROYECTO ARDUINO
+========================= */
+
 .led {
-    width: 35px;
-    height: 35px;
-    background: #aaa;
+    width: 45px;
+    height: 45px;
+    background: #555;
     border-radius: 50%;
-    margin: 15px auto;
-    border: 2px solid #555;
+    margin: 20px auto;
+    border: 3px solid #8290a5;
 }
 
 .led.encendido {
     background: red;
-    box-shadow: 0 0 20px red;
-}
-
-footer {
-    background: #243b64;
-    color: white;
-    padding: 15px;
-    text-align: center;
+    box-shadow: 0 0 25px red, 0 0 50px #ff000077;
 }
 
 pre {
-    background: #222;
-    color: #00ff90;
-    padding: 15px;
+    background: #080e1c;
+    color: #55e9a0;
+    padding: 20px;
     overflow-x: auto;
-    border-radius: 8px;
+    border-radius: 10px;
+    border: 1px solid #30486d;
+    margin: 15px 0;
+}
+
+@media(max-width:600px) {
+
+    header {
+        min-height: 260px;
+        padding: 45px 15px;
+    }
+
+    nav {
+        padding: 12px 3px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 5px 7px;
+        font-size: 13px;
+    }
+
+    main {
+        padding: 20px 12px;
+    }
+
+    section {
+        padding: 20px 15px;
+    }
+
+    article {
+        padding: 17px 12px;
+    }
+
+    #carretera {
+        max-width: 100%;
+    }
 }
 
 </style>
@@ -172,7 +488,7 @@ pre {
 <header>
     <h1>Mi página web</h1>
     <p>Bienvenidos a mi espacio digital</p>
-    <h3>Creado por Víctor</h3>
+    <h3>CREADO POR VÍCTOR</h3>
 </header>
 
 <nav>
@@ -184,61 +500,155 @@ pre {
 
 <main>
 
+<!-- INICIO -->
+
 <section id="inicio">
+
     <h2>Inicio</h2>
+
     <p>¡Hola! Bienvenidos a mi página web.</p>
-    <p>Soy Víctor y en esta página publicaré mis trabajos,
-    proyectos y actividades de la asignatura de TIC.</p>
+
+    <p>
+    Soy Víctor y en esta página publicaré mis trabajos,
+    proyectos y actividades de la asignatura de TIC.
+    </p>
+
 </section>
+
+<!-- TIC -->
 
 <section id="tic">
+
     <h2>TIC</h2>
-    <p>En este apartado publicaré mis trabajos y contenidos sobre TIC.</p>
+
+    <p>
+    En este apartado publicaré mis trabajos y contenidos
+    sobre tecnología, programación e informática.
+    </p>
 
     <article>
+
         <h3>Primera publicación</h3>
-        <p>Esta es mi página web personal, donde mostraré
-        mis proyectos de tecnología e informática.</p>
+
+        <p>
+        Esta es mi página web personal, donde mostraré
+        mis proyectos de tecnología e informática.
+        </p>
+
     </article>
+
 </section>
+
+<!-- PROYECTOS -->
 
 <section id="proyectos">
 
 <h2>Mis proyectos</h2>
 
-<p>Estos son algunos de los proyectos que he realizado
-para la asignatura de TIC.</p>
+<p>
+Estos son algunos de los proyectos que he realizado
+para la asignatura de TIC.
+</p>
 
-<!-- PROYECTO 1: JUEGO DE COCHES -->
+<!-- PROYECTO 1: JUEGO -->
 
 <article>
 
-<h3>🏎️ Proyecto 1: Juego de coches</h3>
+<div class="juego-contenedor">
 
-<p>Este es un pequeño videojuego de coches.
-El objetivo es esquivar los coches rivales y conseguir
-la mayor cantidad de puntos posible.</p>
+    <h3>🏎️ Proyecto 1: Racing Challenge</h3>
 
-<p><b>Instrucciones:</b> utiliza las flechas izquierda
-y derecha del teclado para conducir.</p>
+    <p>
+    ¡Bienvenido a Racing Challenge! Conduce tu coche,
+    esquiva los vehículos rivales, recoge monedas
+    y consigue la máxima puntuación.
+    </p>
 
-<p id="puntos">Puntos: 0</p>
+    <div class="panel-juego">
 
-<div id="carretera">
+        <div class="dato-juego">
+            <span>Puntuación</span>
+            <strong id="puntos">0</strong>
+        </div>
 
-    <div class="linea" style="top: 40px;"></div>
-    <div class="linea" style="top: 160px;"></div>
-    <div class="linea" style="top: 280px;"></div>
+        <div class="dato-juego">
+            <span>Monedas</span>
+            <strong id="monedas">0</strong>
+        </div>
 
-    <div id="coche"></div>
+        <div class="dato-juego">
+            <span>Récord</span>
+            <strong id="record">0</strong>
+        </div>
 
-    <div id="mensaje">¡A jugar!</div>
+    </div>
+
+    <p>Selecciona la dificultad:</p>
+
+    <select id="dificultad">
+        <option value="4">Fácil</option>
+        <option value="6" selected>Normal</option>
+        <option value="9">Difícil</option>
+    </select>
+
+    <div id="carretera">
+
+        <div class="lineas-carretera"></div>
+
+        <div id="coche">
+            <div class="rueda izquierda"></div>
+            <div class="rueda derecha"></div>
+        </div>
+
+        <div id="mensaje">
+            ¡PREPARADO!
+        </div>
+
+    </div>
+
+    <div>
+
+        <button onclick="iniciarJuego()">
+            ▶ Empezar partida
+        </button>
+
+        <button onclick="pausarJuego()" id="botonPausa" disabled>
+            ⏸ Pausar
+        </button>
+
+    </div>
+
+    <div class="controles-moviles">
+
+        <button
+            onpointerdown="moverTactil(-1)"
+            onpointerup="soltarTactil()"
+            onpointerleave="soltarTactil()"
+            onpointercancel="soltarTactil()">
+            ◀
+        </button>
+
+        <button
+            onpointerdown="moverTactil(1)"
+            onpointerup="soltarTactil()"
+            onpointerleave="soltarTactil()"
+            onpointercancel="soltarTactil()">
+            ▶
+        </button>
+
+    </div>
+
+    <p class="instrucciones">
+        Controles: flechas izquierda y derecha o botones táctiles.
+        Pulsa ESPACIO para pausar.
+    </p>
+
+    <p class="instrucciones">
+        Evita los coches amarillos y recoge las monedas.
+        Cada cinco vehículos esquivados aumenta la velocidad.
+    </p>
 
 </div>
-
-<button onclick="iniciarJuego()">Empezar partida</button>
-
-<p>¡Intenta conseguir la máxima puntuación!</p>
 
 </article>
 
@@ -246,42 +656,54 @@ y derecha del teclado para conducir.</p>
 
 <article>
 
-<h3>💡 Proyecto 2: Construcción de Arduino con LED intermitente</h3>
+    <h3>💡 Proyecto 2: Construcción de Arduino con LED intermitente</h3>
 
-<p>En este proyecto vamos a construir un circuito
-con Arduino que permite encender y apagar un LED
-automáticamente.</p>
+    <p>
+    En este proyecto vamos a construir un circuito
+    con Arduino que permite encender y apagar un LED
+    automáticamente.
+    </p>
 
-<h4>Materiales necesarios:</h4>
+    <h4>Materiales necesarios:</h4>
 
-<ul>
-    <li>1 placa Arduino UNO.</li>
-    <li>1 LED rojo.</li>
-    <li>1 resistencia de 220 ohmios.</li>
-    <li>1 protoboard.</li>
-    <li>Cables de conexión.</li>
-    <li>Cable USB.</li>
-</ul>
+    <ul>
+        <li>1 placa Arduino UNO.</li>
+        <li>1 LED rojo.</li>
+        <li>1 resistencia de 220 ohmios.</li>
+        <li>1 protoboard.</li>
+        <li>Cables de conexión.</li>
+        <li>Cable USB.</li>
+    </ul>
 
-<h4>Conexiones del circuito:</h4>
+    <h4>Conexiones del circuito:</h4>
 
-<p>
-- Conectar el ánodo (pata larga) del LED a una
-resistencia de 220 ohmios.<br>
-- Conectar la otra pata de la resistencia al pin 13
-del Arduino.<br>
-- Conectar el cátodo (pata corta) del LED a GND.
-</p>
+    <p>
+    - Conectar el ánodo (pata larga) del LED a una
+    resistencia de 220 ohmios.
+    </p>
 
-<h4>Ejemplo del funcionamiento:</h4>
+    <p>
+    - Conectar la otra pata de la resistencia al pin 13
+    del Arduino.
+    </p>
 
-<div class="led" id="led"></div>
+    <p>
+    - Conectar el cátodo (pata corta) del LED a GND.
+    </p>
 
-<p id="estadoLed">LED apagado</p>
+    <h4>Ejemplo del funcionamiento:</h4>
 
-<button onclick="simularLed()">Encender / Apagar LED</button>
+    <div class="led" id="led"></div>
 
-<h4>Código de Arduino:</h4>
+    <p id="estadoLed" style="text-align:center">
+        LED apagado
+    </p>
+
+    <button onclick="simularLed()">
+        Encender / Apagar LED
+    </button>
+
+    <h4>Código de Arduino:</h4>
 
 <pre>
 void setup() {
@@ -297,194 +719,446 @@ void loop() {
 }
 </pre>
 
-<h4>Explicación:</h4>
+    <h4>Explicación:</h4>
 
-<p>
-La función pinMode configura el pin 13 como salida.
-</p>
+    <p>
+    La función pinMode configura el pin 13 como salida.
+    </p>
 
-<p>
-digitalWrite(HIGH) enciende el LED.
-</p>
+    <p>
+    digitalWrite(HIGH) enciende el LED.
+    </p>
 
-<p>
-delay(1000) espera un segundo.
-</p>
+    <p>
+    delay(1000) espera un segundo.
+    </p>
 
-<p>
-digitalWrite(LOW) apaga el LED.
-</p>
+    <p>
+    digitalWrite(LOW) apaga el LED.
+    </p>
 
-<p>
-El proceso se repite continuamente gracias a loop().
-</p>
+    <p>
+    El proceso se repite continuamente gracias a loop().
+    </p>
 
-<h4>Conclusión:</h4>
+    <h4>Conclusión:</h4>
 
-<p>
-Con este proyecto he aprendido a utilizar una placa
-Arduino, conectar un LED y programarlo para que
-se encienda y se apague automáticamente.
-</p>
+    <p>
+    Con este proyecto he aprendido a utilizar una placa
+    Arduino, conectar un LED y programarlo para que
+    se encienda y se apague automáticamente.
+    </p>
 
 </article>
 
 </section>
 
+<!-- CONTACTO -->
+
 <section id="contacto">
+
     <h2>Contacto</h2>
-    <p>Esta es mi página web personal de proyectos de TIC.</p>
+
+    <p>
+    Esta es mi página web personal de proyectos de TIC.
+    </p>
+
     <p>Autor: Víctor</p>
+
 </section>
 
 </main>
 
 <footer>
+
     <p>Mi página web - Víctor © 2026</p>
+
 </footer>
 
 <script>
 
-// JUEGO DE COCHES
+/* =========================
+   VARIABLES DEL JUEGO
+========================= */
 
-let coche = document.getElementById("coche");
-let carretera = document.getElementById("carretera");
-let puntosTexto = document.getElementById("puntos");
-let mensaje = document.getElementById("mensaje");
+const coche = document.getElementById("coche");
+const carretera = document.getElementById("carretera");
 
-let posicion = 129;
+const puntosTexto = document.getElementById("puntos");
+const monedasTexto = document.getElementById("monedas");
+const recordTexto = document.getElementById("record");
+
+const mensaje = document.getElementById("mensaje");
+const botonPausa = document.getElementById("botonPausa");
+const dificultad = document.getElementById("dificultad");
+
+const carriles = [34, 125, 216];
+
+let carrilJugador = 0;
 let puntos = 0;
+let monedas = 0;
+let record = 0;
+
+let velocidad = 6;
 let jugando = false;
+let pausado = false;
+
 let obstaculos = [];
-let intervalo;
-let generador;
-let velocidad = 4;
+
+let ultimoTiempo = 0;
+let tiempoGeneracion = 0;
+
+let movimientoTactil = 0;
+
+let temporizador = null;
+
+try {
+    record = Number(localStorage.getItem("recordVictor")) || 0;
+} catch(e) {
+    record = 0;
+}
+
+recordTexto.textContent = record;
+
+
+/* =========================
+   INICIAR PARTIDA
+========================= */
 
 function iniciarJuego() {
 
-    clearInterval(intervalo);
-    clearInterval(generador);
+    clearInterval(temporizador);
 
-    obstaculos.forEach(o => o.remove());
+    obstaculos.forEach(obj => obj.elemento.remove());
     obstaculos = [];
 
-    posicion = 129;
     puntos = 0;
-    velocidad = 4;
+    monedas = 0;
 
-    coche.style.left = posicion + "px";
-    puntosTexto.textContent = "Puntos: 0";
-    mensaje.textContent = "";
+    velocidad = Number(dificultad.value);
+
+    carrilJugador = 0;
+
+    puntosTexto.textContent = "0";
+    monedasTexto.textContent = "0";
+
+    coche.style.left = carriles[carrilJugador] + "px";
+
+    mensaje.textContent = "¡A JUGAR!";
 
     jugando = true;
+    pausado = false;
 
-    generador = setInterval(crearRival, 1100);
-    intervalo = setInterval(actualizar, 20);
+    botonPausa.disabled = false;
+    botonPausa.textContent = "⏸ Pausar";
+
+    tiempoGeneracion = 0;
+
+    temporizador = setInterval(actualizarJuego, 20);
+
+    setTimeout(() => {
+        if (jugando && !pausado) {
+            mensaje.textContent = "";
+        }
+    }, 1000);
 }
 
-function crearRival() {
 
-    if (!jugando) return;
+/* =========================
+   CREAR OBSTÁCULOS Y MONEDAS
+========================= */
 
-    let rival = document.createElement("div");
-    rival.className = "rival";
+function crearObjeto() {
 
-    let posiciones = [35, 129, 223];
-    let x = posiciones[Math.floor(Math.random() * 3)];
+    if (!jugando || pausado) return;
 
-    rival.style.left = x + "px";
-    rival.style.top = "-65px";
+    let carril = Math.floor(Math.random() * 3);
 
-    carretera.appendChild(rival);
-    obstaculos.push(rival);
-}
+    let esMoneda = Math.random() < 0.28;
 
-document.addEventListener("keydown", function(event) {
+    let elemento = document.createElement("div");
 
-    if (!jugando) return;
-
-    if (event.key === "ArrowLeft") {
-        posicion -= 15;
+    if (esMoneda) {
+        elemento.className = "moneda";
+    } else {
+        elemento.className = "rival";
     }
 
-    if (event.key === "ArrowRight") {
-        posicion += 15;
-    }
+    elemento.style.left = carriles[carril] +
+        (esMoneda ? 7 : 0) + "px";
 
-    posicion = Math.max(5, Math.min(255, posicion));
+    elemento.style.top = "-75px";
 
-    coche.style.left = posicion + "px";
-});
+    carretera.appendChild(elemento);
 
-function actualizar() {
-
-    if (!jugando) return;
-
-    obstaculos.forEach((rival, index) => {
-
-        let y = parseInt(rival.style.top);
-        let x = parseInt(rival.style.left);
-
-        y += velocidad;
-        rival.style.top = y + "px";
-
-        // Comprobar choque
-
-        if (
-            y + 60 > 315 &&
-            y < 380 &&
-            x < posicion + 40 &&
-            x + 40 > posicion
-        ) {
-            terminar();
-        }
-
-        // Sumar puntos
-
-        if (y > 410) {
-            rival.remove();
-            obstaculos.splice(index, 1);
-
-            puntos++;
-            puntosTexto.textContent = "Puntos: " + puntos;
-
-            if (puntos % 5 === 0) {
-                velocidad += 0.5;
-            }
-        }
-
+    obstaculos.push({
+        elemento: elemento,
+        carril: carril,
+        y: -75,
+        moneda: esMoneda,
+        recogido: false
     });
 }
 
-function terminar() {
 
-    jugando = false;
+/* =========================
+   MOVER EL COCHE
+========================= */
 
-    clearInterval(intervalo);
-    clearInterval(generador);
+function moverCoche(direccion) {
 
-    mensaje.textContent = "¡GAME OVER!";
+    if (!jugando || pausado) return;
+
+    carrilJugador += direccion;
+
+    carrilJugador = Math.max(
+        0,
+        Math.min(2, carrilJugador)
+    );
+
+    coche.style.left = carriles[carrilJugador] + "px";
+}
+
+
+/* =========================
+   CONTROLES DEL TECLADO
+========================= */
+
+document.addEventListener("keydown", function(event) {
+
+    if (
+        ["ArrowLeft", "ArrowRight", " "].includes(event.key)
+    ) {
+        event.preventDefault();
+    }
+
+    if (event.key === "ArrowLeft") {
+        moverCoche(-1);
+    }
+
+    if (event.key === "ArrowRight") {
+        moverCoche(1);
+    }
+
+    if (event.code === "Space" && !event.repeat) {
+        pausarJuego();
+    }
+
+});
+
+
+/* =========================
+   CONTROLES TÁCTILES
+========================= */
+
+function moverTactil(direccion) {
+    movimientoTactil = direccion;
+    moverCoche(direccion);
+}
+
+function soltarTactil() {
+    movimientoTactil = 0;
+}
+
+
+/* =========================
+   PAUSAR Y REANUDAR
+========================= */
+
+function pausarJuego() {
+
+    if (!jugando) return;
+
+    pausado = !pausado;
+
+    if (pausado) {
+
+        mensaje.textContent = "⏸ PAUSADO";
+        botonPausa.textContent = "▶ Continuar";
+
+    } else {
+
+        mensaje.textContent = "";
+        botonPausa.textContent = "⏸ Pausar";
+
+    }
 
 }
 
-// SIMULADOR DE LED
+
+/* =========================
+   DETECTAR COLISIONES
+========================= */
+
+function comprobarColision(objeto) {
+
+    let cocheRect = coche.getBoundingClientRect();
+
+    let objetoRect = objeto.elemento.getBoundingClientRect();
+
+    return !(
+        cocheRect.right < objetoRect.left + 5 ||
+        cocheRect.left > objetoRect.right - 5 ||
+        cocheRect.bottom < objetoRect.top + 5 ||
+        cocheRect.top > objetoRect.bottom - 5
+    );
+
+}
+
+
+/* =========================
+   ACTUALIZAR EL JUEGO
+========================= */
+
+function actualizarJuego() {
+
+    if (!jugando || pausado) return;
+
+    tiempoGeneracion += 20;
+
+    if (tiempoGeneracion >= Math.max(420, 1000 - puntos * 8)) {
+
+        crearObjeto();
+        tiempoGeneracion = 0;
+
+    }
+
+    obstaculos.forEach((objeto, index) => {
+
+        objeto.y += velocidad * 0.35;
+
+        objeto.elemento.style.top = objeto.y + "px";
+
+        if (comprobarColision(objeto)) {
+
+            if (objeto.moneda) {
+
+                monedas++;
+
+                puntos += 5;
+
+                objeto.elemento.remove();
+
+                obstaculos.splice(index, 1);
+
+                monedasTexto.textContent = monedas;
+                puntosTexto.textContent = puntos;
+
+                return;
+
+            } else {
+
+                terminarJuego();
+
+                return;
+
+            }
+
+        }
+
+        if (objeto.y > 530) {
+
+            objeto.elemento.remove();
+
+            obstaculos.splice(index, 1);
+
+            if (!objeto.moneda) {
+
+                puntos += 10;
+
+                puntosTexto.textContent = puntos;
+
+                if (puntos > record) {
+
+                    record = puntos;
+
+                    recordTexto.textContent = record;
+
+                    try {
+                        localStorage.setItem(
+                            "recordVictor",
+                            record
+                        );
+                    } catch(e) {}
+
+                }
+
+                if (puntos > 0 && puntos % 50 === 0) {
+                    velocidad += 0.5;
+                }
+
+            }
+
+        }
+
+    });
+
+}
+
+
+/* =========================
+   FINALIZAR PARTIDA
+========================= */
+
+function terminarJuego() {
+
+    jugando = false;
+    pausado = false;
+
+    clearInterval(temporizador);
+
+    botonPausa.disabled = true;
+
+    mensaje.innerHTML =
+        "💥 GAME OVER<br>" +
+        "<span style='font-size:16px'>" +
+        "Puntuación: " + puntos +
+        "<br>Pulsa Empezar para volver a jugar" +
+        "</span>";
+
+    if (puntos > record) {
+
+        record = puntos;
+
+        recordTexto.textContent = record;
+
+        try {
+            localStorage.setItem("recordVictor", record);
+        } catch(e) {}
+
+    }
+
+}
+
+
+/* =========================
+   SIMULADOR DE LED
+========================= */
 
 let ledEncendido = false;
 
 function simularLed() {
 
     let led = document.getElementById("led");
+
     let estado = document.getElementById("estadoLed");
 
     ledEncendido = !ledEncendido;
 
     if (ledEncendido) {
+
         led.classList.add("encendido");
+
         estado.textContent = "LED encendido";
+
     } else {
+
         led.classList.remove("encendido");
+
         estado.textContent = "LED apagado";
+
     }
+
 }
 
 </script>
