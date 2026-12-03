@@ -691,7 +691,13 @@ para la asignatura de TIC.
     - Conectar el cátodo (pata corta) del LED a GND.
     </p>
 
-    <h4>Ejemplo del funcionamiento:</h4>
+    <h4>Vídeo del montaje y funcionamiento:</h4>
+    <video controls playsinline preload="metadata">
+        <source src="video_led_intermitente.mp4" type="video/mp4">
+        Tu navegador no puede reproducir este vídeo.
+    </video>
+
+    <h4>Simulador del funcionamiento:</h4>
 
     <div class="led" id="led"></div>
 
@@ -699,8 +705,8 @@ para la asignatura de TIC.
         LED apagado
     </p>
 
-    <button onclick="simularLed()">
-        Encender / Apagar LED
+    <button onclick="simularLed()" id="botonLed">
+        ▶ Iniciar LED intermitente
     </button>
 
     <h4>Código de Arduino:</h4>
@@ -747,6 +753,119 @@ void loop() {
     Con este proyecto he aprendido a utilizar una placa
     Arduino, conectar un LED y programarlo para que
     se encienda y se apague automáticamente.
+    </p>
+
+</article>
+
+
+<!-- PROYECTO 3: POTENCIÓMETRO Y CONTROL DE INTENSIDAD DE 4 LED -->
+
+<article>
+
+    <h3>🎛️ Proyecto 3: Arduino con potenciómetro y 4 LED</h3>
+
+    <p>
+        En este proyecto vamos a utilizar un potenciómetro para regular la
+        intensidad luminosa de cuatro LED. Al girar el potenciómetro, los
+        cuatro LED brillarán más o menos al mismo tiempo.
+    </p>
+
+    <h4>Vídeo del circuito:</h4>
+    <video controls playsinline preload="metadata">
+        <source src="video_potenciometro_4_leds.mp4" type="video/mp4">
+        Tu navegador no puede reproducir este vídeo.
+    </video>
+
+    <h4>Materiales necesarios:</h4>
+    <ul>
+        <li>1 placa Arduino UNO.</li>
+        <li>1 potenciómetro de 10 kΩ.</li>
+        <li>4 LED.</li>
+        <li>4 resistencias de 220 Ω (una para cada LED).</li>
+        <li>1 protoboard.</li>
+        <li>Cables de conexión.</li>
+        <li>1 cable USB.</li>
+    </ul>
+
+    <h4>Pasos para montar el circuito:</h4>
+    <ol style="padding-left:25px; color:#c4d0e5;">
+        <li>Colocamos los cuatro LED en la protoboard.</li>
+        <li>Conectamos la pata corta (cátodo) de cada LED a GND.</li>
+        <li>Conectamos la pata larga (ánodo) de cada LED a una resistencia de 220 Ω.</li>
+        <li>Conectamos el otro extremo de cada resistencia a una salida PWM del Arduino: pin 3, pin 5, pin 6 y pin 9, respectivamente.</li>
+        <li>Colocamos el potenciómetro en la protoboard.</li>
+        <li>Conectamos una de las patas laterales del potenciómetro a 5V.</li>
+        <li>Conectamos la otra pata lateral del potenciómetro a GND.</li>
+        <li>Conectamos la pata central del potenciómetro a la entrada analógica A0.</li>
+        <li>Por último, conectamos el Arduino al ordenador con el cable USB y cargamos el programa.</li>
+    </ol>
+
+    <p>
+        <strong>Importante:</strong> cada LED debe tener su propia resistencia.
+        Los pines 3, 5, 6 y 9 permiten regular la intensidad mediante PWM.
+    </p>
+
+    <h4>Conexiones resumidas:</h4>
+    <ul>
+        <li>Potenciómetro: una pata lateral a 5V, la otra a GND y la pata central a A0.</li>
+        <li>LED 1: pin 3 → resistencia de 220 Ω → pata larga; pata corta → GND.</li>
+        <li>LED 2: pin 5 → resistencia de 220 Ω → pata larga; pata corta → GND.</li>
+        <li>LED 3: pin 6 → resistencia de 220 Ω → pata larga; pata corta → GND.</li>
+        <li>LED 4: pin 9 → resistencia de 220 Ω → pata larga; pata corta → GND.</li>
+    </ul>
+
+    <h4>Código de Arduino:</h4>
+
+<pre>
+const int potenciometro = A0;
+const int leds[] = {3, 5, 6, 9};
+
+void setup() {
+  for (int i = 0; i &lt; 4; i++) {
+    pinMode(leds[i], OUTPUT);
+  }
+}
+
+void loop() {
+  // Leemos la posición del potenciómetro
+  int valor = analogRead(potenciometro);
+
+  // Convertimos el valor (0-1023) en intensidad (0-255)
+  int intensidad = map(valor, 0, 1023, 0, 255);
+
+  // Aplicamos la misma intensidad a los cuatro LED
+  for (int i = 0; i &lt; 4; i++) {
+    analogWrite(leds[i], intensidad);
+  }
+
+  delay(10);
+}
+</pre>
+
+    <h4>Explicación del funcionamiento:</h4>
+
+    <p>
+        La función <strong>analogRead(A0)</strong> lee el valor del potenciómetro.
+        Ese valor puede estar entre 0 y 1023.
+    </p>
+
+    <p>
+        La función <strong>map()</strong> transforma ese valor en otro entre
+        0 y 255, que es el rango que utiliza Arduino para controlar la intensidad
+        de los LED.
+    </p>
+
+    <p>
+        La función <strong>analogWrite()</strong> envía esa intensidad a cada LED.
+        Cuando giramos el potenciómetro hacia un lado, los LED disminuyen su brillo;
+        al girarlo hacia el otro, aumentan su intensidad.
+    </p>
+
+    <h4>Conclusión:</h4>
+    <p>
+        Con este proyecto he aprendido a utilizar un potenciómetro como entrada
+        analógica y a controlar la intensidad de cuatro LED mediante las salidas
+        PWM de Arduino.
     </p>
 
 </article>
@@ -1136,29 +1255,31 @@ function terminarJuego() {
 ========================= */
 
 let ledEncendido = false;
+let temporizadorLed = null;
 
 function simularLed() {
+    const led = document.getElementById("led");
+    const estado = document.getElementById("estadoLed");
+    const boton = document.getElementById("botonLed");
 
-    let led = document.getElementById("led");
-
-    let estado = document.getElementById("estadoLed");
-
-    ledEncendido = !ledEncendido;
-
-    if (ledEncendido) {
-
-        led.classList.add("encendido");
-
-        estado.textContent = "LED encendido";
-
-    } else {
-
+    if (temporizadorLed !== null) {
+        clearInterval(temporizadorLed);
+        temporizadorLed = null;
         led.classList.remove("encendido");
-
+        ledEncendido = false;
         estado.textContent = "LED apagado";
-
+        boton.textContent = "▶ Iniciar LED intermitente";
+        return;
     }
 
+    ledEncendido = false;
+    temporizadorLed = setInterval(() => {
+        ledEncendido = !ledEncendido;
+        led.classList.toggle("encendido", ledEncendido);
+        estado.textContent = ledEncendido ? "LED encendido" : "LED apagado";
+    }, 1000);
+
+    boton.textContent = "⏹ Detener LED intermitente";
 }
 
 </script>
