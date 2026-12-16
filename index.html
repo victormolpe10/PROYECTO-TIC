@@ -72,7 +72,6 @@ nav a {
     text-decoration: none;
     margin: 0 15px;
     font-weight: bold;
-    transition: 0.3s;
 }
 
 nav a:hover { color: #55a1ff; }
@@ -144,7 +143,6 @@ button {
     cursor: pointer;
     font-size: 15px;
     font-weight: bold;
-    transition: 0.25s;
     margin: 5px;
 }
 
@@ -152,8 +150,6 @@ button:hover {
     transform: translateY(-2px);
     box-shadow: 0 5px 20px #267bff55;
 }
-
-button:active { transform: scale(0.96); }
 
 button:disabled {
     opacity: 0.5;
@@ -227,7 +223,6 @@ footer {
         rgba(255,255,255,0.7) 66.5%,
         transparent 67%),
         #252b36;
-    box-shadow: 0 0 30px #267bff35;
 }
 
 #carretera::before,
@@ -238,7 +233,6 @@ footer {
     width: 5px;
     height: 100%;
     background: #d3d9e4;
-    z-index: 1;
 }
 
 #carretera::before { left: 5px; }
@@ -251,14 +245,10 @@ footer {
     left: 50%;
     margin-left: -4px;
     background: repeating-linear-gradient(
-        to bottom,
-        transparent 0px,
-        transparent 25px,
-        white 25px,
-        white 65px
+        to bottom, transparent 0px, transparent 25px,
+        white 25px, white 65px
     );
     animation: carretera 0.7s linear infinite;
-    opacity: 0.65;
 }
 
 @keyframes carretera {
@@ -274,9 +264,8 @@ footer {
     height: 70px;
     background: linear-gradient(90deg, #d92338, #ff5365, #a90018);
     border: 2px solid white;
-    border-radius: 11px 11px 7px 7px;
+    border-radius: 11px;
     z-index: 5;
-    box-shadow: 0 0 15px #ff263d88;
 }
 
 #coche::before {
@@ -288,17 +277,6 @@ footer {
     height: 22px;
     background: linear-gradient(#b8eaff, #24658e);
     border-radius: 5px;
-}
-
-#coche::after {
-    content: "";
-    position: absolute;
-    bottom: 5px;
-    left: 5px;
-    width: 28px;
-    height: 5px;
-    background: #ffcc62;
-    border-radius: 4px;
 }
 
 .rueda {
@@ -316,30 +294,10 @@ footer {
     position: absolute;
     width: 42px;
     height: 65px;
-    border: 2px solid #fff;
+    border: 2px solid white;
     border-radius: 10px;
     z-index: 4;
     background: linear-gradient(90deg, #e0a000, #ffe36a, #b17b00);
-}
-
-.rival::before {
-    content: "";
-    position: absolute;
-    top: 10px;
-    left: 6px;
-    width: 26px;
-    height: 19px;
-    background: #243e58;
-    border-radius: 5px;
-}
-
-.rival::after {
-    content: "▪ ▪";
-    position: absolute;
-    bottom: 1px;
-    left: 7px;
-    color: #fff;
-    font-size: 12px;
 }
 
 .moneda {
@@ -349,7 +307,6 @@ footer {
     border-radius: 50%;
     border: 4px solid #ffde55;
     background: #eaa900;
-    box-shadow: 0 0 15px #ffdb00;
     z-index: 4;
 }
 
@@ -362,8 +319,6 @@ footer {
     color: white;
     font-size: 25px;
     font-weight: bold;
-    text-shadow: 0 2px 10px black;
-    pointer-events: none;
 }
 
 .controles-moviles {
@@ -420,10 +375,12 @@ video {
     width: 100%;
     max-width: 650px;
     height: auto;
+    max-height: 80vh;
     margin: 20px auto;
     border-radius: 12px;
     background: #000;
     border: 1px solid #30486d;
+    object-fit: contain;
 }
 
 @media(max-width:600px) {
@@ -441,11 +398,8 @@ video {
     }
 
     main { padding: 20px 12px; }
-
     section { padding: 20px 15px; }
-
     article { padding: 17px 12px; }
-
     #carretera { max-width: 100%; }
 }
 </style>
@@ -546,15 +500,8 @@ para la asignatura de TIC.</p>
     </div>
 
     <div class="controles-moviles">
-        <button onpointerdown="moverTactil(-1)"
-        onpointerup="soltarTactil()"
-        onpointerleave="soltarTactil()"
-        onpointercancel="soltarTactil()">◀</button>
-
-        <button onpointerdown="moverTactil(1)"
-        onpointerup="soltarTactil()"
-        onpointerleave="soltarTactil()"
-        onpointercancel="soltarTactil()">▶</button>
+        <button onpointerdown="moverTactil(-1)">◀</button>
+        <button onpointerdown="moverTactil(1)">▶</button>
     </div>
 
     <p class="instrucciones">
@@ -597,7 +544,7 @@ para la asignatura de TIC.</p>
     <h4>Vídeo del montaje y funcionamiento:</h4>
 
     <video controls playsinline preload="metadata">
-        <source src="video5805313702647308328.mp4" type="video/mp4">
+        <source src="./video5805313702647308328.mp4" type="video/mp4">
         Tu navegador no puede reproducir este vídeo.
     </video>
 
@@ -651,9 +598,8 @@ void loop() {
 
     <h4>Vídeo del circuito:</h4>
 
-    <!-- VÍDEO ACTUALIZADO -->
     <video controls playsinline preload="metadata">
-        <source src="video-potenciometro.mp4" type="video/mp4">
+        <source src="./video5805313702647308329.mp4" type="video/mp4">
         Tu navegador no puede reproducir este vídeo.
     </video>
 
@@ -1017,4 +963,5 @@ function simularLed() {
 
 </body>
 </html>
+
 
