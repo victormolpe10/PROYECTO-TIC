@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 
@@ -446,6 +447,21 @@ pre {
     margin: 15px 0;
 }
 
+/* =========================
+   VÍDEOS DE LOS PROYECTOS
+========================= */
+
+video {
+    display: block;
+    width: 100%;
+    max-width: 650px;
+    height: auto;
+    margin: 20px auto;
+    border-radius: 12px;
+    background: #000;
+    border: 1px solid #30486d;
+}
+
 @media(max-width:600px) {
 
     header {
@@ -607,7 +623,6 @@ para la asignatura de TIC.
     </div>
 
     <div>
-
         <button onclick="iniciarJuego()">
             ▶ Empezar partida
         </button>
@@ -615,7 +630,6 @@ para la asignatura de TIC.
         <button onclick="pausarJuego()" id="botonPausa" disabled>
             ⏸ Pausar
         </button>
-
     </div>
 
     <div class="controles-moviles">
@@ -692,8 +706,9 @@ para la asignatura de TIC.
     </p>
 
     <h4>Vídeo del montaje y funcionamiento:</h4>
+
     <video controls playsinline preload="metadata">
-        <source src="video_led_intermitente.mp4" type="video/mp4">
+        <source src="video5805313702647308328.mp4" type="video/mp4">
         Tu navegador no puede reproducir este vídeo.
     </video>
 
@@ -771,12 +786,14 @@ void loop() {
     </p>
 
     <h4>Vídeo del circuito:</h4>
+
     <video controls playsinline preload="metadata">
-        <source src="video_potenciometro_4_leds.mp4" type="video/mp4">
+        <source src="video5805313702647308329(1).mp4" type="video/mp4">
         Tu navegador no puede reproducir este vídeo.
     </video>
 
     <h4>Materiales necesarios:</h4>
+
     <ul>
         <li>1 placa Arduino UNO.</li>
         <li>1 potenciómetro de 10 kΩ.</li>
@@ -788,6 +805,7 @@ void loop() {
     </ul>
 
     <h4>Pasos para montar el circuito:</h4>
+
     <ol style="padding-left:25px; color:#c4d0e5;">
         <li>Colocamos los cuatro LED en la protoboard.</li>
         <li>Conectamos la pata corta (cátodo) de cada LED a GND.</li>
@@ -806,6 +824,7 @@ void loop() {
     </p>
 
     <h4>Conexiones resumidas:</h4>
+
     <ul>
         <li>Potenciómetro: una pata lateral a 5V, la otra a GND y la pata central a A0.</li>
         <li>LED 1: pin 3 → resistencia de 220 Ω → pata larga; pata corta → GND.</li>
@@ -862,6 +881,7 @@ void loop() {
     </p>
 
     <h4>Conclusión:</h4>
+
     <p>
         Con este proyecto he aprendido a utilizar un potenciómetro como entrada
         analógica y a controlar la intensidad de cuatro LED mediante las salidas
@@ -1286,3 +1306,4 @@ function simularLed() {
 
 </body>
 </html>
+
