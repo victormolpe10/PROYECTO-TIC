@@ -1,28 +1,19 @@
 
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>La página web de Víctor</title>
 
 <style>
-
-/* =========================
-   DISEÑO GENERAL
-========================= */
-
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-html {
-    scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
     font-family: 'Segoe UI', Arial, sans-serif;
@@ -39,9 +30,8 @@ header {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    background:
-        radial-gradient(circle at top, #244b91 0%, transparent 65%),
-        linear-gradient(135deg, #101d38, #080e1c);
+    background: radial-gradient(circle at top, #244b91 0%, transparent 65%),
+                linear-gradient(135deg, #101d38, #080e1c);
     border-bottom: 1px solid #263c62;
 }
 
@@ -70,7 +60,7 @@ nav {
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(9, 17, 34, 0.95);
+    background: rgba(9,17,34,0.95);
     backdrop-filter: blur(15px);
     padding: 17px 10px;
     text-align: center;
@@ -85,9 +75,7 @@ nav a {
     transition: 0.3s;
 }
 
-nav a:hover {
-    color: #55a1ff;
-}
+nav a:hover { color: #55a1ff; }
 
 main {
     max-width: 1150px;
@@ -145,9 +133,7 @@ ul {
     color: #c4d0e5;
 }
 
-button, select {
-    font-family: inherit;
-}
+button, select { font-family: inherit; }
 
 button {
     background: linear-gradient(135deg, #267bff, #1550c9);
@@ -167,9 +153,7 @@ button:hover {
     box-shadow: 0 5px 20px #267bff55;
 }
 
-button:active {
-    transform: scale(0.96);
-}
+button:active { transform: scale(0.96); }
 
 button:disabled {
     opacity: 0.5;
@@ -184,13 +168,9 @@ footer {
     color: #8297b8;
 }
 
-/* =========================
-   JUEGO DE COCHES
-========================= */
+/* JUEGO */
 
-.juego-contenedor {
-    text-align: center;
-}
+.juego-contenedor { text-align: center; }
 
 .panel-juego {
     display: flex;
@@ -261,13 +241,8 @@ footer {
     z-index: 1;
 }
 
-#carretera::before {
-    left: 5px;
-}
-
-#carretera::after {
-    right: 5px;
-}
+#carretera::before { left: 5px; }
+#carretera::after { right: 5px; }
 
 .lineas-carretera {
     position: absolute;
@@ -334,13 +309,8 @@ footer {
     top: 18px;
 }
 
-.rueda.izquierda {
-    left: -5px;
-}
-
-.rueda.derecha {
-    right: -5px;
-}
+.rueda.izquierda { left: -5px; }
+.rueda.derecha { right: -5px; }
 
 .rival {
     position: absolute;
@@ -415,13 +385,9 @@ footer {
     color: #8da5c8;
 }
 
-#record {
-    color: #ffd65b;
-}
+#record { color: #ffd65b; }
 
-/* =========================
-   PROYECTO ARDUINO
-========================= */
+/* ARDUINO */
 
 .led {
     width: 45px;
@@ -447,9 +413,7 @@ pre {
     margin: 15px 0;
 }
 
-/* =========================
-   VÍDEOS DE LOS PROYECTOS
-========================= */
+/* VÍDEOS */
 
 video {
     display: block;
@@ -463,15 +427,12 @@ video {
 }
 
 @media(max-width:600px) {
-
     header {
         min-height: 260px;
         padding: 45px 15px;
     }
 
-    nav {
-        padding: 12px 3px;
-    }
+    nav { padding: 12px 3px; }
 
     nav a {
         display: inline-block;
@@ -479,23 +440,14 @@ video {
         font-size: 13px;
     }
 
-    main {
-        padding: 20px 12px;
-    }
+    main { padding: 20px 12px; }
 
-    section {
-        padding: 20px 15px;
-    }
+    section { padding: 20px 15px; }
 
-    article {
-        padding: 17px 12px;
-    }
+    article { padding: 17px 12px; }
 
-    #carretera {
-        max-width: 100%;
-    }
+    #carretera { max-width: 100%; }
 }
-
 </style>
 </head>
 
@@ -516,72 +468,43 @@ video {
 
 <main>
 
-<!-- INICIO -->
-
 <section id="inicio">
-
     <h2>Inicio</h2>
-
     <p>¡Hola! Bienvenidos a mi página web.</p>
-
-    <p>
-    Soy Víctor y en esta página publicaré mis trabajos,
-    proyectos y actividades de la asignatura de TIC.
-    </p>
-
+    <p>Soy Víctor y en esta página publicaré mis trabajos,
+    proyectos y actividades de la asignatura de TIC.</p>
 </section>
-
-<!-- TIC -->
 
 <section id="tic">
-
     <h2>TIC</h2>
-
-    <p>
-    En este apartado publicaré mis trabajos y contenidos
-    sobre tecnología, programación e informática.
-    </p>
+    <p>En este apartado publicaré mis trabajos y contenidos
+    sobre tecnología, programación e informática.</p>
 
     <article>
-
         <h3>Primera publicación</h3>
-
-        <p>
-        Esta es mi página web personal, donde mostraré
-        mis proyectos de tecnología e informática.
-        </p>
-
+        <p>Esta es mi página web personal, donde mostraré
+        mis proyectos de tecnología e informática.</p>
     </article>
-
 </section>
-
-<!-- PROYECTOS -->
 
 <section id="proyectos">
 
 <h2>Mis proyectos</h2>
+<p>Estos son algunos de los proyectos que he realizado
+para la asignatura de TIC.</p>
 
-<p>
-Estos son algunos de los proyectos que he realizado
-para la asignatura de TIC.
-</p>
-
-<!-- PROYECTO 1: JUEGO -->
+<!-- PROYECTO 1 -->
 
 <article>
-
 <div class="juego-contenedor">
 
     <h3>🏎️ Proyecto 1: Racing Challenge</h3>
 
-    <p>
-    ¡Bienvenido a Racing Challenge! Conduce tu coche,
+    <p>¡Bienvenido a Racing Challenge! Conduce tu coche,
     esquiva los vehículos rivales, recoge monedas
-    y consigue la máxima puntuación.
-    </p>
+    y consigue la máxima puntuación.</p>
 
     <div class="panel-juego">
-
         <div class="dato-juego">
             <span>Puntuación</span>
             <strong id="puntos">0</strong>
@@ -596,7 +519,6 @@ para la asignatura de TIC.
             <span>Récord</span>
             <strong id="record">0</strong>
         </div>
-
     </div>
 
     <p>Selecciona la dificultad:</p>
@@ -608,7 +530,6 @@ para la asignatura de TIC.
     </select>
 
     <div id="carretera">
-
         <div class="lineas-carretera"></div>
 
         <div id="coche">
@@ -616,70 +537,47 @@ para la asignatura de TIC.
             <div class="rueda derecha"></div>
         </div>
 
-        <div id="mensaje">
-            ¡PREPARADO!
-        </div>
-
+        <div id="mensaje">¡PREPARADO!</div>
     </div>
 
     <div>
-        <button onclick="iniciarJuego()">
-            ▶ Empezar partida
-        </button>
-
-        <button onclick="pausarJuego()" id="botonPausa" disabled>
-            ⏸ Pausar
-        </button>
+        <button onclick="iniciarJuego()">▶ Empezar partida</button>
+        <button onclick="pausarJuego()" id="botonPausa" disabled>⏸ Pausar</button>
     </div>
 
     <div class="controles-moviles">
+        <button onpointerdown="moverTactil(-1)"
+        onpointerup="soltarTactil()"
+        onpointerleave="soltarTactil()"
+        onpointercancel="soltarTactil()">◀</button>
 
-        <button
-            onpointerdown="moverTactil(-1)"
-            onpointerup="soltarTactil()"
-            onpointerleave="soltarTactil()"
-            onpointercancel="soltarTactil()">
-            ◀
-        </button>
-
-        <button
-            onpointerdown="moverTactil(1)"
-            onpointerup="soltarTactil()"
-            onpointerleave="soltarTactil()"
-            onpointercancel="soltarTactil()">
-            ▶
-        </button>
-
+        <button onpointerdown="moverTactil(1)"
+        onpointerup="soltarTactil()"
+        onpointerleave="soltarTactil()"
+        onpointercancel="soltarTactil()">▶</button>
     </div>
 
     <p class="instrucciones">
-        Controles: flechas izquierda y derecha o botones táctiles.
-        Pulsa ESPACIO para pausar.
-    </p>
+    Controles: flechas izquierda y derecha o botones táctiles.
+    Pulsa ESPACIO para pausar.</p>
 
     <p class="instrucciones">
-        Evita los coches amarillos y recoge las monedas.
-        Cada cinco vehículos esquivados aumenta la velocidad.
-    </p>
+    Evita los coches amarillos y recoge las monedas.
+    Cada cinco vehículos esquivados aumenta la velocidad.</p>
 
 </div>
-
 </article>
 
-<!-- PROYECTO 2: ARDUINO -->
+<!-- PROYECTO 2 -->
 
 <article>
-
     <h3>💡 Proyecto 2: Construcción de Arduino con LED intermitente</h3>
 
-    <p>
-    En este proyecto vamos a construir un circuito
+    <p>En este proyecto vamos a construir un circuito
     con Arduino que permite encender y apagar un LED
-    automáticamente.
-    </p>
+    automáticamente.</p>
 
     <h4>Materiales necesarios:</h4>
-
     <ul>
         <li>1 placa Arduino UNO.</li>
         <li>1 LED rojo.</li>
@@ -690,20 +588,11 @@ para la asignatura de TIC.
     </ul>
 
     <h4>Conexiones del circuito:</h4>
-
-    <p>
-    - Conectar el ánodo (pata larga) del LED a una
-    resistencia de 220 ohmios.
-    </p>
-
-    <p>
-    - Conectar la otra pata de la resistencia al pin 13
-    del Arduino.
-    </p>
-
-    <p>
-    - Conectar el cátodo (pata corta) del LED a GND.
-    </p>
+    <p>Conectar el ánodo (pata larga) del LED a una
+    resistencia de 220 ohmios.</p>
+    <p>Conectar la otra pata de la resistencia al pin 13
+    del Arduino.</p>
+    <p>Conectar el cátodo (pata corta) del LED a GND.</p>
 
     <h4>Vídeo del montaje y funcionamiento:</h4>
 
@@ -717,12 +606,10 @@ para la asignatura de TIC.
     <div class="led" id="led"></div>
 
     <p id="estadoLed" style="text-align:center">
-        LED apagado
-    </p>
+    LED apagado</p>
 
     <button onclick="simularLed()" id="botonLed">
-        ▶ Iniciar LED intermitente
-    </button>
+    ▶ Iniciar LED intermitente</button>
 
     <h4>Código de Arduino:</h4>
 
@@ -741,59 +628,36 @@ void loop() {
 </pre>
 
     <h4>Explicación:</h4>
-
-    <p>
-    La función pinMode configura el pin 13 como salida.
-    </p>
-
-    <p>
-    digitalWrite(HIGH) enciende el LED.
-    </p>
-
-    <p>
-    delay(1000) espera un segundo.
-    </p>
-
-    <p>
-    digitalWrite(LOW) apaga el LED.
-    </p>
-
-    <p>
-    El proceso se repite continuamente gracias a loop().
-    </p>
+    <p>La función pinMode configura el pin 13 como salida.</p>
+    <p>digitalWrite(HIGH) enciende el LED.</p>
+    <p>delay(1000) espera un segundo.</p>
+    <p>digitalWrite(LOW) apaga el LED.</p>
+    <p>El proceso se repite continuamente gracias a loop().</p>
 
     <h4>Conclusión:</h4>
-
-    <p>
-    Con este proyecto he aprendido a utilizar una placa
+    <p>Con este proyecto he aprendido a utilizar una placa
     Arduino, conectar un LED y programarlo para que
-    se encienda y se apague automáticamente.
-    </p>
-
+    se encienda y se apague automáticamente.</p>
 </article>
 
-
-<!-- PROYECTO 3: POTENCIÓMETRO Y CONTROL DE INTENSIDAD DE 4 LED -->
+<!-- PROYECTO 3 -->
 
 <article>
-
     <h3>🎛️ Proyecto 3: Arduino con potenciómetro y 4 LED</h3>
 
-    <p>
-        En este proyecto vamos a utilizar un potenciómetro para regular la
-        intensidad luminosa de cuatro LED. Al girar el potenciómetro, los
-        cuatro LED brillarán más o menos al mismo tiempo.
-    </p>
+    <p>En este proyecto vamos a utilizar un potenciómetro para regular la
+    intensidad luminosa de cuatro LED. Al girar el potenciómetro, los
+    cuatro LED brillarán más o menos al mismo tiempo.</p>
 
     <h4>Vídeo del circuito:</h4>
 
+    <!-- VÍDEO ACTUALIZADO -->
     <video controls playsinline preload="metadata">
-        <source src="video5805313702647308329(1).mp4" type="video/mp4">
+        <source src="video-potenciometro.mp4" type="video/mp4">
         Tu navegador no puede reproducir este vídeo.
     </video>
 
     <h4>Materiales necesarios:</h4>
-
     <ul>
         <li>1 placa Arduino UNO.</li>
         <li>1 potenciómetro de 10 kΩ.</li>
@@ -805,26 +669,22 @@ void loop() {
     </ul>
 
     <h4>Pasos para montar el circuito:</h4>
-
     <ol style="padding-left:25px; color:#c4d0e5;">
         <li>Colocamos los cuatro LED en la protoboard.</li>
         <li>Conectamos la pata corta (cátodo) de cada LED a GND.</li>
         <li>Conectamos la pata larga (ánodo) de cada LED a una resistencia de 220 Ω.</li>
-        <li>Conectamos el otro extremo de cada resistencia a una salida PWM del Arduino: pin 3, pin 5, pin 6 y pin 9, respectivamente.</li>
+        <li>Conectamos el otro extremo de cada resistencia a los pines 3, 5, 6 y 9.</li>
         <li>Colocamos el potenciómetro en la protoboard.</li>
         <li>Conectamos una de las patas laterales del potenciómetro a 5V.</li>
         <li>Conectamos la otra pata lateral del potenciómetro a GND.</li>
-        <li>Conectamos la pata central del potenciómetro a la entrada analógica A0.</li>
-        <li>Por último, conectamos el Arduino al ordenador con el cable USB y cargamos el programa.</li>
+        <li>Conectamos la pata central del potenciómetro a A0.</li>
+        <li>Conectamos el Arduino al ordenador y cargamos el programa.</li>
     </ol>
 
-    <p>
-        <strong>Importante:</strong> cada LED debe tener su propia resistencia.
-        Los pines 3, 5, 6 y 9 permiten regular la intensidad mediante PWM.
-    </p>
+    <p><strong>Importante:</strong> cada LED debe tener su propia resistencia.
+    Los pines 3, 5, 6 y 9 permiten regular la intensidad mediante PWM.</p>
 
     <h4>Conexiones resumidas:</h4>
-
     <ul>
         <li>Potenciómetro: una pata lateral a 5V, la otra a GND y la pata central a A0.</li>
         <li>LED 1: pin 3 → resistencia de 220 Ω → pata larga; pata corta → GND.</li>
@@ -834,26 +694,21 @@ void loop() {
     </ul>
 
     <h4>Código de Arduino:</h4>
-
 <pre>
 const int potenciometro = A0;
 const int leds[] = {3, 5, 6, 9};
 
 void setup() {
-  for (int i = 0; i &lt; 4; i++) {
+  for (int i = 0; i < 4; i++) {
     pinMode(leds[i], OUTPUT);
   }
 }
 
 void loop() {
-  // Leemos la posición del potenciómetro
   int valor = analogRead(potenciometro);
-
-  // Convertimos el valor (0-1023) en intensidad (0-255)
   int intensidad = map(valor, 0, 1023, 0, 255);
 
-  // Aplicamos la misma intensidad a los cuatro LED
-  for (int i = 0; i &lt; 4; i++) {
+  for (int i = 0; i < 4; i++) {
     analogWrite(leds[i], intensidad);
   }
 
@@ -862,71 +717,46 @@ void loop() {
 </pre>
 
     <h4>Explicación del funcionamiento:</h4>
+    <p>La función <strong>analogRead(A0)</strong> lee el valor del potenciómetro.
+    Ese valor puede estar entre 0 y 1023.</p>
 
-    <p>
-        La función <strong>analogRead(A0)</strong> lee el valor del potenciómetro.
-        Ese valor puede estar entre 0 y 1023.
-    </p>
+    <p>La función <strong>map()</strong> transforma ese valor en otro entre
+    0 y 255, que es el rango que utiliza Arduino para controlar la intensidad
+    de los LED.</p>
 
-    <p>
-        La función <strong>map()</strong> transforma ese valor en otro entre
-        0 y 255, que es el rango que utiliza Arduino para controlar la intensidad
-        de los LED.
-    </p>
-
-    <p>
-        La función <strong>analogWrite()</strong> envía esa intensidad a cada LED.
-        Cuando giramos el potenciómetro hacia un lado, los LED disminuyen su brillo;
-        al girarlo hacia el otro, aumentan su intensidad.
-    </p>
+    <p>La función <strong>analogWrite()</strong> envía esa intensidad a cada LED.
+    Cuando giramos el potenciómetro hacia un lado, los LED disminuyen su brillo;
+    al girarlo hacia el otro, aumentan su intensidad.</p>
 
     <h4>Conclusión:</h4>
-
-    <p>
-        Con este proyecto he aprendido a utilizar un potenciómetro como entrada
-        analógica y a controlar la intensidad de cuatro LED mediante las salidas
-        PWM de Arduino.
-    </p>
-
+    <p>Con este proyecto he aprendido a utilizar un potenciómetro como entrada
+    analógica y a controlar la intensidad de cuatro LED mediante las salidas
+    PWM de Arduino.</p>
 </article>
 
 </section>
 
-<!-- CONTACTO -->
-
 <section id="contacto">
-
     <h2>Contacto</h2>
-
-    <p>
-    Esta es mi página web personal de proyectos de TIC.
-    </p>
-
+    <p>Esta es mi página web personal de proyectos de TIC.</p>
     <p>Autor: Víctor</p>
-
 </section>
 
 </main>
 
 <footer>
-
     <p>Mi página web - Víctor © 2026</p>
-
 </footer>
 
 <script>
 
-/* =========================
-   VARIABLES DEL JUEGO
-========================= */
+/* VARIABLES DEL JUEGO */
 
 const coche = document.getElementById("coche");
 const carretera = document.getElementById("carretera");
-
 const puntosTexto = document.getElementById("puntos");
 const monedasTexto = document.getElementById("monedas");
 const recordTexto = document.getElementById("record");
-
 const mensaje = document.getElementById("mensaje");
 const botonPausa = document.getElementById("botonPausa");
 const dificultad = document.getElementById("dificultad");
@@ -937,18 +767,11 @@ let carrilJugador = 0;
 let puntos = 0;
 let monedas = 0;
 let record = 0;
-
 let velocidad = 6;
 let jugando = false;
 let pausado = false;
-
 let obstaculos = [];
-
-let ultimoTiempo = 0;
 let tiempoGeneracion = 0;
-
-let movimientoTactil = 0;
-
 let temporizador = null;
 
 try {
@@ -959,13 +782,9 @@ try {
 
 recordTexto.textContent = record;
 
-
-/* =========================
-   INICIAR PARTIDA
-========================= */
+/* INICIAR PARTIDA */
 
 function iniciarJuego() {
-
     clearInterval(temporizador);
 
     obstaculos.forEach(obj => obj.elemento.remove());
@@ -973,16 +792,13 @@ function iniciarJuego() {
 
     puntos = 0;
     monedas = 0;
-
     velocidad = Number(dificultad.value);
-
     carrilJugador = 0;
 
     puntosTexto.textContent = "0";
     monedasTexto.textContent = "0";
 
     coche.style.left = carriles[carrilJugador] + "px";
-
     mensaje.textContent = "¡A JUGAR!";
 
     jugando = true;
@@ -992,40 +808,24 @@ function iniciarJuego() {
     botonPausa.textContent = "⏸ Pausar";
 
     tiempoGeneracion = 0;
-
     temporizador = setInterval(actualizarJuego, 20);
 
     setTimeout(() => {
-        if (jugando && !pausado) {
-            mensaje.textContent = "";
-        }
+        if (jugando && !pausado) mensaje.textContent = "";
     }, 1000);
 }
 
-
-/* =========================
-   CREAR OBSTÁCULOS Y MONEDAS
-========================= */
+/* CREAR OBJETOS */
 
 function crearObjeto() {
-
     if (!jugando || pausado) return;
 
     let carril = Math.floor(Math.random() * 3);
-
     let esMoneda = Math.random() < 0.28;
-
     let elemento = document.createElement("div");
 
-    if (esMoneda) {
-        elemento.className = "moneda";
-    } else {
-        elemento.className = "rival";
-    }
-
-    elemento.style.left = carriles[carril] +
-        (esMoneda ? 7 : 0) + "px";
-
+    elemento.className = esMoneda ? "moneda" : "rival";
+    elemento.style.left = carriles[carril] + (esMoneda ? 7 : 0) + "px";
     elemento.style.top = "-75px";
 
     carretera.appendChild(elemento);
@@ -1034,105 +834,62 @@ function crearObjeto() {
         elemento: elemento,
         carril: carril,
         y: -75,
-        moneda: esMoneda,
-        recogido: false
+        moneda: esMoneda
     });
 }
 
-
-/* =========================
-   MOVER EL COCHE
-========================= */
+/* MOVER COCHE */
 
 function moverCoche(direccion) {
-
     if (!jugando || pausado) return;
 
     carrilJugador += direccion;
-
-    carrilJugador = Math.max(
-        0,
-        Math.min(2, carrilJugador)
-    );
+    carrilJugador = Math.max(0, Math.min(2, carrilJugador));
 
     coche.style.left = carriles[carrilJugador] + "px";
 }
 
-
-/* =========================
-   CONTROLES DEL TECLADO
-========================= */
+/* TECLADO */
 
 document.addEventListener("keydown", function(event) {
-
-    if (
-        ["ArrowLeft", "ArrowRight", " "].includes(event.key)
-    ) {
+    if (["ArrowLeft", "ArrowRight", " "].includes(event.key)) {
         event.preventDefault();
     }
 
-    if (event.key === "ArrowLeft") {
-        moverCoche(-1);
-    }
+    if (event.key === "ArrowLeft") moverCoche(-1);
+    if (event.key === "ArrowRight") moverCoche(1);
 
-    if (event.key === "ArrowRight") {
-        moverCoche(1);
-    }
-
-    if (event.code === "Space" && !event.repeat) {
-        pausarJuego();
-    }
-
+    if (event.code === "Space" && !event.repeat) pausarJuego();
 });
 
-
-/* =========================
-   CONTROLES TÁCTILES
-========================= */
+/* CONTROLES TÁCTILES */
 
 function moverTactil(direccion) {
-    movimientoTactil = direccion;
     moverCoche(direccion);
 }
 
-function soltarTactil() {
-    movimientoTactil = 0;
-}
+function soltarTactil() {}
 
-
-/* =========================
-   PAUSAR Y REANUDAR
-========================= */
+/* PAUSAR */
 
 function pausarJuego() {
-
     if (!jugando) return;
 
     pausado = !pausado;
 
     if (pausado) {
-
         mensaje.textContent = "⏸ PAUSADO";
         botonPausa.textContent = "▶ Continuar";
-
     } else {
-
         mensaje.textContent = "";
         botonPausa.textContent = "⏸ Pausar";
-
     }
-
 }
 
-
-/* =========================
-   DETECTAR COLISIONES
-========================= */
+/* COLISIONES */
 
 function comprobarColision(objeto) {
-
     let cocheRect = coche.getBoundingClientRect();
-
     let objetoRect = objeto.elemento.getBoundingClientRect();
 
     return !(
@@ -1141,138 +898,91 @@ function comprobarColision(objeto) {
         cocheRect.bottom < objetoRect.top + 5 ||
         cocheRect.top > objetoRect.bottom - 5
     );
-
 }
 
-
-/* =========================
-   ACTUALIZAR EL JUEGO
-========================= */
+/* ACTUALIZAR JUEGO */
 
 function actualizarJuego() {
-
     if (!jugando || pausado) return;
 
     tiempoGeneracion += 20;
 
     if (tiempoGeneracion >= Math.max(420, 1000 - puntos * 8)) {
-
         crearObjeto();
         tiempoGeneracion = 0;
-
     }
 
-    obstaculos.forEach((objeto, index) => {
+    for (let i = obstaculos.length - 1; i >= 0; i--) {
+        let objeto = obstaculos[i];
 
         objeto.y += velocidad * 0.35;
-
         objeto.elemento.style.top = objeto.y + "px";
 
         if (comprobarColision(objeto)) {
-
             if (objeto.moneda) {
-
                 monedas++;
-
                 puntos += 5;
 
                 objeto.elemento.remove();
-
-                obstaculos.splice(index, 1);
+                obstaculos.splice(i, 1);
 
                 monedasTexto.textContent = monedas;
                 puntosTexto.textContent = puntos;
-
-                return;
-
+                continue;
             } else {
-
                 terminarJuego();
-
                 return;
-
             }
-
         }
 
         if (objeto.y > 530) {
-
             objeto.elemento.remove();
-
-            obstaculos.splice(index, 1);
+            obstaculos.splice(i, 1);
 
             if (!objeto.moneda) {
-
                 puntos += 10;
-
                 puntosTexto.textContent = puntos;
 
                 if (puntos > record) {
-
                     record = puntos;
-
                     recordTexto.textContent = record;
 
                     try {
-                        localStorage.setItem(
-                            "recordVictor",
-                            record
-                        );
+                        localStorage.setItem("recordVictor", record);
                     } catch(e) {}
-
                 }
 
                 if (puntos > 0 && puntos % 50 === 0) {
                     velocidad += 0.5;
                 }
-
             }
-
         }
-
-    });
-
+    }
 }
 
-
-/* =========================
-   FINALIZAR PARTIDA
-========================= */
+/* FINALIZAR */
 
 function terminarJuego() {
-
     jugando = false;
     pausado = false;
 
     clearInterval(temporizador);
-
     botonPausa.disabled = true;
 
-    mensaje.innerHTML =
-        "💥 GAME OVER<br>" +
-        "<span style='font-size:16px'>" +
-        "Puntuación: " + puntos +
-        "<br>Pulsa Empezar para volver a jugar" +
-        "</span>";
+    mensaje.innerHTML = "💥 GAME OVER<br><span style='font-size:16px'>Puntuación: " +
+        puntos + "<br>Pulsa Empezar para volver a jugar</span>";
 
     if (puntos > record) {
-
         record = puntos;
-
         recordTexto.textContent = record;
 
         try {
             localStorage.setItem("recordVictor", record);
         } catch(e) {}
-
     }
-
 }
 
-
-/* =========================
-   SIMULADOR DE LED
-========================= */
+/* SIMULADOR LED */
 
 let ledEncendido = false;
 let temporizadorLed = null;
@@ -1293,6 +1003,7 @@ function simularLed() {
     }
 
     ledEncendido = false;
+
     temporizadorLed = setInterval(() => {
         ledEncendido = !ledEncendido;
         led.classList.toggle("encendido", ledEncendido);
